@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Profil Pribadi Elyndha Dharmastuti</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet" />
+<style>
+  /* Reset & font */
+  body {
+    margin: 0;
+    font-family: 'Merriweather', serif;
+    background: url('i.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+  body.dark-mode {
+    background: #121212;
+    color: white;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 20px;
+    border-radius: 8px;
+    z-index: 1000;
+    user-select: none;
+    display: flex;
+    align-items: center;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 7px #ff69b4,
+      0 0 10px #ffb6c1;
+    transition: color 0.3s ease;
+  }
+  nav a:hover, nav a.active {
+    color: #ff69b4;
+    text-shadow:
+      0 0 5px #fff,
+      0 0 15px #ff69b4,
+      0 0 25px #ffb6c1;
+  }
+  #darkModeToggle {
+    margin-left: 25px;
+    cursor: pointer;
+    background: #ff69b4;
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 0 8px #ff69b4;
+    transition: background 0.3s ease;
+    user-select: none;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 7px #ff69b4;
+  }
+  #darkModeToggle:hover {
+    background: #ffb6c1;
+    box-shadow: 0 0 14px #ff69b4;
+  }
+
+  /* Container style */
+  .container {
+    max-width: 700px;
+    background-color: rgba(0,0,0,0.65);
+    margin: 120px auto 80px auto;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff69b4;
+    font-size: 18px;
+    line-height: 1.6;
+    color: white;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 7px #ff69b4,
+      0 0 10px #ffb6c1;
+    display: none;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .container.active {
+    display: block;
+  }
+  .container.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Foto profil */
+  .foto-profil {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin: 0 auto 30px auto;
+    animation: pulse 3s infinite ease-in-out;
+    box-shadow:
+      0 0 10px white,
+      0 0 20px #ff69b4;
+    display: block;
+    transition: border-color 0.5s ease;
+  }
+  body.dark-mode .foto-profil {
+    border-color: #ffb6c1;
+  }
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow:
+        0 0 10px white,
+        0 0 20px #ff69b4;
+    }
+    50% {
+      transform: scale(1.05);
+      box-shadow:
+        0 0 20px white,
+        0 0 30px #ff69b4;
+    }
+  }
+
+  /* Kotak info */
+  .info-box {
+    background: rgba(255 255 255 / 0.1);
+    border-radius: 12px;
+    margin: 10px 0;
+    padding: 15px 20px;
+    box-shadow:
+      0 0 5px white,
+      0 0 10px #ff69b4;
+    transition: background 0.5s ease;
+    color: white;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 7px #ff69b4,
+      0 0 10px #ffb6c1;
+  }
+  body.dark-mode .info-box {
+    background: rgba(255 182 193, 0.15);
+  }
+  .info-box strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .info-box span {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .info-box a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .info-box a:hover {
+    color: #ffb6c1;
+  }
+
+  /* Form */
+  label {
+    display: block;
+    margin: 15px 0 5px;
+  }
+  input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+    font-family: 'Merriweather', serif;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    color: black;
+    background-color: #ffe6f1;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+    outline: none;
+    background-color: #ffb6c1;
+    color: black;
+  }
+  body.dark-mode input[type="text"], 
+  body.dark-mode input[type="email"], 
+  body.dark-mode textarea {
+    background-color: #311b2b;
+    color: #ffd1e6;
+  }
+  textarea {
+    resize: vertical;
+    height: 100px;
+  }
+  button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    box-shadow:
+      0 0 10px #ff69b4;
+    user-select: none;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 7px #ff69b4;
+  }
+  button:hover {
+    background: linear-gradient(45deg, #ffb6c1, #ff69b4);
+    box-shadow:
+      0 0 20px #ff69b4;
+  }
+
+  /* Footer */
+  footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(0,0,0,0.7);
+    text-align: center;
+    color: white;
+    padding: 10px 0;
+    font-size: 14px;
+    user-select: none;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 7px #ff69b4,
+      0 0 10px #ffb6c1;
+    transition: background-color 0.5s ease;
+  }
+  body.dark-mode footer {
+    background-color: rgba(18,18,18,0.9);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav {
+      top: 10px;
+      right: 10px;
+      padding: 8px 15px;
+    }
+    nav a {
+      font-size: 13px;
+      margin-left: 10px;
+    }
+    .container {
+      margin: 100px 15px 70px;
+      font-size: 16px;
+      padding: 20px;
+    }
+    .foto-profil {
+      width: 140px;
+      height: 140px;
+      margin-bottom: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" data-target="home" class="active">Home</a>
+  <a href="#" data-target="profil">Profil Saya</a>
+  <a href="#" data-target="program">Program Kerja</a>
+  <a href="#" data-target="bukutamu">Buku Tamu</a>
+  <a href="#" data-target="kontak">Kontak Saya</a>
+  <button id="darkModeToggle" title="Toggle Dark Mode">Dark Mode</button>
+</nav>
+
+<!-- Home -->
+<div id="home" class="container active visible">
+  <h1>Selamat Datang di Website Profil Pribadi Saya</h1>
+  <p>
+    Halo! Saya <strong>Elyndha Dharmastuti</strong>, seorang pengembang web dan pecinta teknologi yang bersemangat dalam menciptakan karya-karya kreatif dan inovatif.
+  </p>
+  <p>
+    Di website ini, kamu bisa menemukan informasi lengkap tentang saya, program kerja yang sedang saya jalankan, serta tempat untuk meninggalkan pesan di buku tamu.
+  </p>
+  <p>
+    Jangan ragu untuk menjelajahi menu navigasi di kanan atas untuk mengetahui lebih banyak tentang saya dan berinteraksi langsung melalui form kontak atau buku tamu.
+  </p>
+  <p>
+    Terima kasih sudah berkunjung, semoga hari kamu menyenangkan!
+  </p>
+</div>
+
+<!-- Profil -->
+<div id="profil" class="container">
+  <img src="ku.jpg" alt="Foto Profil" class="foto-profil" />
+  <div class="info-box">
+    <strong>Nama</strong>
+    <span>Elyndha Dharmastuti</span>
+  </div>
+  <div class="info-box">
+    <strong>Tempat, Tanggal Lahir</strong>
+    <span>Kota Madiun, 28 Agustus 2008</span>
+  </div>
+  <div class="info-box">
+    <strong>Telepon</strong>
+    <span>0895-1723-7773</span>
+  </div>
+  <div class="info-box">
+    <strong>Alamat</strong>
+    <span>Jl. Jadi Raya No. 08, Kota Madiun</span>
+  </div>
+</div>
+
+<!-- Program Kerja -->
+<div id="program" class="container">
+  <h1>Program Kerja Saya</h1>
+  <ul>
+    <li>Meningkatkan kemampuan pemrograman web.</li>
+    <li>Mengembangkan proyek-proyek kreatif dan bermanfaat.</li>
+    <li>Membangun jaringan profesional.</li>
+    <li>Berbagi ilmu dan pengalaman melalui blog dan buku tamu.</li>
+  </ul>
+</div>
+
+<!-- Buku Tamu -->
+<div id="bukutamu" class="container">
+  <h1>Buku Tamu</h1>
+  <p>Silakan isi form di bawah untuk mengirim pesan kepada saya.</p>
+  <form id="guestForm" onsubmit="return handleGuestFormSubmit(event)">
+    <label for="nama">Nama:</label>
+    <input type="text" id="nama" name="Nama" placeholder="Nama lengkap..." required />
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="Email" placeholder="Email kamu..." required />
+    <label for="pesan">Pesan:</label>
+    <textarea id="pesan" name="Pesan" placeholder="Tulis pesanmu di sini..." required></textarea>
+    <button type="submit">Kirim Pesan</button>
+  </form>
+  <h2>Pesan Tersimpan:</h2>
+  <ul id="savedMessages" style="max-height:200px; overflow-y:auto; background:rgba(255 182 193 / 0.15); padding:10px; border-radius:8px;"></ul>
+</div>
+
+<!-- Kontak -->
+<div id="kontak" class="container">
+  <h1>Kontak Saya</h1>
+  <div class="info-box">
+    <strong>Telepon</strong>
+    <span>0895-1723-7773</span>
+  </div>
+  <div class="info-box">
+    <strong>Email</strong>
+    <span><a href="mailto:el.dhrm12@gmail.com" style="color:white; text-decoration:none;">el.dhrm12@gmail.com</a></span>
+  </div>
+  <div class="info-box">
+    <strong>Alamat</strong>
+    <span>Jl. Jadi Raya No. 08, Kota Madiun</span>
+  </div>
+</div>
+
+<footer>
+  &copy; Elyndha Dharmastuti - 2025
+</footer>
+
+<script>
+  // Navigasi & tampilan halaman
+  const links = document.querySelectorAll('nav a');
+  const containers = document.querySelectorAll('.container');
+
+  function showContainer(id) {
+    containers.forEach(c => {
+      if (c.id === id) {
+        c.classList.add('active');
+        setTimeout(() => c.classList.add('visible'), 50);
+      } else {
+        c.classList.remove('active', 'visible');
+      }
+    });
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = link.getAttribute('data-target');
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      showContainer(target);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Dark mode toggle
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  darkModeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    if(document.body.classList.contains('dark-mode')) {
+      darkModeToggle.textContent = 'Light Mode';
+    } else {
+      darkModeToggle.textContent = 'Dark Mode';
+    }
+  });
+
+  // Buku tamu - simpan di localStorage
+  const guestForm = document.getElementById('guestForm');
+  const savedMessagesList = document.getElementById('savedMessages');
+
+  function loadMessages() {
+    const messages = JSON.parse(localStorage.getItem('guestMessages') || '[]');
+    savedMessagesList.innerHTML = '';
+    if (messages.length === 0) {
+      savedMessagesList.innerHTML = '<li>Belum ada pesan tersimpan.</li>';
+      return;
+    }
+    messages.forEach(msg => {
+      const li = document.createElement('li');
+      li.style.marginBottom = '10px';
+      li.innerHTML = `<strong>${msg.nama}</strong> (${msg.email})<br>${msg.pesan}`;
+      savedMessagesList.appendChild(li);
+    });
+  }
+
+  function validateForm() {
+    const nama = guestForm.nama.value.trim();
+    const email = guestForm.email.value.trim();
+    const pesan = guestForm.pesan.value.trim();
+    if (!nama || !email || !pesan) {
+      alert('Mohon lengkapi semua kolom sebelum mengirim.');
+      return false;
+    }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      alert('Alamat email tidak valid.');
+      return false;
+    }
+    return true;
+  }
+
+  // Fungsi utama untuk submit form buku tamu
+  function handleGuestFormSubmit(event) {
+    event.preventDefault();
+    if (!validateForm()) return false;
+
+    const newMessage = {
+      nama: guestForm.nama.value.trim(),
+      email: guestForm.email.value.trim(),
+      pesan: guestForm.pesan.value.trim()
+    };
+
+    // Simpan ke localStorage
+    const messages = JSON.parse(localStorage.getItem('guestMessages') || '[]');
+    messages.push(newMessage);
+    localStorage.setItem('guestMessages', JSON.stringify(messages));
+    loadMessages();
+
+    // Simulasi kirim email via mailto: (terbatas dan tergantung email client user)
+    const mailtoLink = `mailto:el.dhrm12@gmail.com?subject=Pesan dari ${encodeURIComponent(newMessage.nama)}&body=${encodeURIComponent(newMessage.pesan + '\n\nDari: ' + newMessage.nama + ', Email: ' + newMessage.email)}`;
+    window.location.href = mailtoLink;
+
+    // Reset form
+    guestForm.reset();
+    alert('Pesan tersimpan lokal dan aplikasi email Anda akan terbuka untuk mengirim pesan.');
+    return false;
+  }
+
+  // Load pesan tamu saat halaman dimuat
+  loadMessages();
+</script>
+
+</body>
+</html>
